@@ -15,4 +15,12 @@ function getComputerChoice(computerChoice){
     return computerChoice
 }
 
+function getHumanChoice(humanChoice){
+    return humanChoice = prompt("Choose your tool:")
+}
+
+
 console.log(getComputerChoice())
+console.log(getHumanChoice())
+
+
