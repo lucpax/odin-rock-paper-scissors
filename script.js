@@ -19,8 +19,31 @@ function getHumanChoice(humanChoice){
     return humanChoice = prompt("Choose your tool:")
 }
 
+let humanScore = 0;
+let computerScore = 0;
 
-console.log(getComputerChoice())
-console.log(getHumanChoice())
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+        console.log(`${humanChoice} It's a draw!`);
+    }
+    else if ((humanChoice === "Rock" && computerChoice === "Scissors") || 
+            (humanChoice === "Paper" && computerChoice === "Rock") || 
+            (humanChoice === "Scissors" && computerChoice === "Paper")) {
+        console.log(`${humanChoice} beats ${computerChoice}. You win!`);
+        humanScore++;        
+            } 
+    else {
+        console.log(`${computerChoice} beats ${humanChoice}. You lose!`);
+        computerScore++;
+    };
+}
+
+const humanSelection = getHumanChoice()
+const computerSelection = getComputerChoice()
+
+playRound(humanSelection, computerSelection)
+console.log(humanScore, computerScore)
+
+
 
 
