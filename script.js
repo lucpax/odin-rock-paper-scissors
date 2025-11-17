@@ -19,25 +19,6 @@ function getHumanChoice(humanChoice){
     return humanChoice = prompt("Choose your tool:")
 }
 
-let humanScore = 0;
-let computerScore = 0;
-
-function playRound(humanChoice, computerChoice) {
-    if (humanChoice === computerChoice) {
-        console.log(`It's a draw! ${humanChoice}`);
-    }
-    else if ((humanChoice === "Rock" && computerChoice === "Scissors") || 
-            (humanChoice === "Paper" && computerChoice === "Rock") || 
-            (humanChoice === "Scissors" && computerChoice === "Paper")) {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
-        humanScore++;        
-            } 
-    else {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
-        computerScore++;
-    };
-}
-
 function scoreBoard(humanScore, computerScore) {
     if (humanScore > computerScore) {
         console.log(`You won!`);
@@ -48,6 +29,26 @@ function scoreBoard(humanScore, computerScore) {
 }
 
 function playGame() {
+
+    let humanScore = 0;
+    let computerScore = 0;
+
+    function playRound(humanChoice, computerChoice) {
+        if (humanChoice === computerChoice) {
+            console.log(`It's a draw! ${humanChoice}`);
+        }
+        else if ((humanChoice === "Rock" && computerChoice === "Scissors") || 
+                (humanChoice === "Paper" && computerChoice === "Rock") || 
+                (humanChoice === "Scissors" && computerChoice === "Paper")) {
+            console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+            humanScore++;        
+                } 
+        else {
+            console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+            computerScore++;
+        };
+    }
+    
     let i = 1;
     while (i < 6) {  
         let humanSelection = getHumanChoice()
