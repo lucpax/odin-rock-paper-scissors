@@ -24,26 +24,41 @@ let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
-        console.log(`${humanChoice} It's a draw!`);
+        console.log(`It's a draw! ${humanChoice}`);
     }
     else if ((humanChoice === "Rock" && computerChoice === "Scissors") || 
             (humanChoice === "Paper" && computerChoice === "Rock") || 
             (humanChoice === "Scissors" && computerChoice === "Paper")) {
-        console.log(`${humanChoice} beats ${computerChoice}. You win!`);
+        console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
         humanScore++;        
             } 
     else {
-        console.log(`${computerChoice} beats ${humanChoice}. You lose!`);
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
         computerScore++;
     };
 }
 
-const humanSelection = getHumanChoice()
-const computerSelection = getComputerChoice()
+function scoreBoard(humanScore, computerScore) {
+    if (humanScore > computerScore) {
+        console.log(`You won!`);
+    }
+    else {
+        console.log(`You lost!`);
+    }
+}
 
-playRound(humanSelection, computerSelection)
-console.log(humanScore, computerScore)
+function playGame() {
+    let i = 1;
+    while (i < 6) {  
+        let humanSelection = getHumanChoice()
+        let computerSelection = getComputerChoice()
+        playRound(humanSelection, computerSelection)
+        i++;
+    }
+     scoreBoard()
+    }    
 
 
+playGame()
 
 
