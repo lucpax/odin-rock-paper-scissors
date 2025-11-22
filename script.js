@@ -23,7 +23,6 @@ function getHumanChoice(humanChoice){
     console.log(`You: ${humanScore} x Computer: ${computerScore}`)
 }
 
-
 function finalScoreBoard(humanScore, computerScore) {
     if (humanScore > computerScore) {
         console.log(`You won! ${humanScore} x ${computerScore}`);
@@ -48,6 +47,10 @@ function playRound(humanChoice, computerChoice) {
             computerScore++;
         };
     }
+
+let humanScore = 0;
+let computerScore = 0;
+
 const bodySelection = document.querySelector("body")
 
 const buttonDiv = document.createElement("div")
@@ -55,20 +58,37 @@ bodySelection.appendChild(buttonDiv)
 
 const rockButton = document.createElement("button")
 rockButton.textContent = "Rock"
+rockButton.addEventListener("click", () => {
+    let humanChoice = "Rock"
+    let computerChoice = getComputerChoice()
+    playRound(humanChoice, computerChoice)
+
+})
 buttonDiv.appendChild(rockButton)
 
 const paperButton = document.createElement("button")
 paperButton.textContent = "Paper"
+paperButton.addEventListener("click", () => {
+    humanSelection = "Paper"
+    console.log(humanSelection)
+})
 buttonDiv.appendChild(paperButton)
 
 const scissorsButton = document.createElement("button")
 scissorsButton.textContent = "Scissors"
+scissorsButton.addEventListener("click", () => {
+    humanSelection = "Scissors"
+    console.log(humanSelection)
+})
 buttonDiv.appendChild(scissorsButton)
+
+const resultsDiv = document.createElement("div")
+resultsDiv.textContent = "Resutls board"
+bodySelection.appendChild(resultsDiv)
 
 // function playGame() {
 
-//     let humanScore = 0;
-//     let computerScore = 0;
+//     
 
 //     function playRound(humanChoice, computerChoice) {
 //         if (humanChoice === computerChoice) {
@@ -98,6 +118,6 @@ buttonDiv.appendChild(scissorsButton)
 // finalScoreBoard(humanScore, computerScore)
 // }
 
-playGame()
+// playGame()
 
 
