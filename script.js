@@ -66,9 +66,9 @@ buttonDiv.appendChild(rockButton)
 const paperButton = document.createElement("button")
 paperButton.textContent = "Paper"
 paperButton.addEventListener("click", () => {
-    let humanSelection = "Paper"
+    let humanChoice = "Paper"
     let computerChoice = getComputerChoice()
-    playRound(humanSelection, computerChoice)
+    playRound(humanChoice, computerChoice)
     scoreBoard(humanScore, computerScore)
 
 })
@@ -77,10 +77,10 @@ buttonDiv.appendChild(paperButton)
 const scissorsButton = document.createElement("button")
 scissorsButton.textContent = "Scissors"
 scissorsButton.addEventListener("click", () => {
-    let humanSelection = "Scissors"
+    let humanChoice = "Scissors"
     let computerChoice = getComputerChoice()
-    playRound(humanSelection, computerChoice)
-    gameScore.textContent = `${humanScore} ${computerScore}`
+    playRound(humanChoice, computerChoice)
+    scoreBoard(humanScore, computerScore)
 
 })
 buttonDiv.appendChild(scissorsButton)
