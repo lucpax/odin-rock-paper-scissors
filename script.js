@@ -16,16 +16,28 @@ function getComputerChoice(){
     return computerChoice
 }
 
-function scoreBoard(humanScore, computerScore) {
-gameScore.textContent = `You: ${humanScore} x Computer: ${computerScore}`
+function isGameOver() {
+     if (humanScore < 5 && computerScore < 5) {
+        
+         }    
+    else {
+        finalScoreBoard(humanScore, computerScore)
+    }
 }
+        
+
+
+function scoreBoard(humanScore, computerScore) { 
+        gameScore.textContent = `You: ${humanScore} x Computer: ${computerScore}`
+    }
+
 
 function finalScoreBoard(humanScore, computerScore) {
     if (humanScore > computerScore) {
-        console.log(`You won! ${humanScore} x ${computerScore}`);
+        gameScore.textContent = `You won! ${humanScore} x ${computerScore}`;
     }
     else {
-        console.log(`You lost! ${humanScore} x ${computerScore}`);
+        gameScore.textContent = `You lost! ${humanScore} x ${computerScore}`;
     }
 }
 
@@ -43,6 +55,7 @@ function playRound(humanChoice, computerChoice) {
             console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
             computerScore++;
         };
+        isGameOver()
     }
 
 let humanScore = 0;
@@ -91,7 +104,7 @@ bodySelection.appendChild(resultsDiv)
 
 const gameScore = document.createElement("p")
 resultsDiv.appendChild(gameScore)
-gameScore.textContent = `${humanScore} ${computerScore}`
+gameScore.textContent = `You: ${humanScore} x Computer: ${computerScore}`
 
 
 
